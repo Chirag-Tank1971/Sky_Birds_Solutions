@@ -220,6 +220,7 @@ const EMPTY_FORM = {
   platform: "",
   title: "",
   price: "",
+  originalPrice: "",
   duration: "",
   lessons: 0,
   level: "Beginner",
@@ -425,6 +426,7 @@ const CourseForm = () => {
               platform: c.platform,
               title: c.title,
               price: c.price,
+              originalPrice: c.originalPrice ?? "",
               duration: c.duration || "",
               lessons: c.lessons || 0,
               level: c.level || "Beginner",
@@ -852,6 +854,7 @@ const CourseForm = () => {
         platform: form.platform,
         title: form.title,
         price: Number(form.price),
+        originalPrice: form.originalPrice === "" ? null : Number(form.originalPrice),
         duration: form.duration,
         level: form.level,
         thumbnail: form.thumbnail,
@@ -1136,7 +1139,7 @@ const CourseForm = () => {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Price (₹)
@@ -1150,6 +1153,26 @@ const CourseForm = () => {
                 min="0"
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none"
               />
+            </div>
+            <div>
+              <label htmlFor="originalPrice" className="block text-sm font-medium text-gray-700 mb-1">
+                Original price (₹)
+              </label>
+              <input
+                id="originalPrice"
+                name="originalPrice"
+                type="number"
+                value={form.originalPrice}
+                onChange={handleChange}
+                min="0"
+                placeholder="Optional, e.g. 10000"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none"
+              />
+              <p className={`mt-1 text-xs ${form.originalPrice !== "" && Number(form.originalPrice) <= Number(form.price) ? "text-amber-700" : "text-gray-500"}`}>
+                {form.originalPrice !== "" && Number(form.originalPrice) <= Number(form.price)
+                  ? "Must be higher than the price to show."
+                  : "Shown crossed out in red. Leave blank for none."}
+              </p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">

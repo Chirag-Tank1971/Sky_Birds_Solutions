@@ -34,6 +34,8 @@ const courseSchema = new mongoose.Schema(
     platform: { type: String, required: true },
     title: { type: String, required: true, trim: true },
     price: { type: Number, required: true, min: 0 },
+    // Shown crossed out next to the price when higher. Display only: checkout always charges price.
+    originalPrice: { type: Number, default: null, min: 0 },
     duration: { type: String, default: "" },
     lessons: { type: Number, default: 0 },
     level: {

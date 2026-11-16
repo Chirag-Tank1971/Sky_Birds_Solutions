@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Layers, BarChart3, CalendarDays, Clock3, Lock, PlayCircle, Sparkles, Store } from "lucide-react";
 import { moduleSummary } from "../data/courseModules";
-import { formatPrice } from "../data/courses";
+import CoursePrice from "./CoursePrice";
 import { useUser } from "../context/UserContext";
 import RollText from "./RollText";
 
@@ -58,7 +58,7 @@ export default function CourseCard({ course, size = "md" }) {
           </span>
         ) : null}
         <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-bold text-[#10251D] shadow">
-          {formatPrice(course.price)}
+          <CoursePrice course={course} originalClassName="mr-1 text-xs" />
         </span>
       </Link>
 

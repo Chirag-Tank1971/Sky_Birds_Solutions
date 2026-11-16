@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChevronDown, Lock, PlayCircle } from "lucide-react";
 import PaymentModal from "../components/PaymentModal";
-import { formatPrice } from "../data/courses";
+import CoursePrice from "../components/CoursePrice";
 import { groupLessons, moduleSummary } from "../data/courseModules";
 import { fetchCourseById } from "../api/courses";
 import { useUser } from "../context/UserContext";
@@ -154,7 +154,7 @@ export default function CourseDetail() {
 
         <aside className="h-fit rounded-2xl border border-forest/10 bg-white p-6 shadow-sm">
           <p className="text-3xl font-bold text-forest">
-            {formatPrice(course.price)}
+            <CoursePrice course={course} originalClassName="mr-1 text-xl" />
           </p>
           <ul className="mt-4 space-y-2 text-sm text-ink/70">
             <li>{course.duration || "—"} of video</li>

@@ -81,6 +81,13 @@ const submittedLessons = (submitted, current = [], modules = []) =>
     };
   });
 
+// Blank, null or 0 clears it; anything else must be a non-negative number. Returns undefined if invalid.
+const readOriginalPrice = (value) => {
+  if (value === null || value === "" || Number(value) === 0) return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number >= 0 ? number : undefined;
+};
+
 const videoIdsOf = (videos) => (videos || []).map((video) => video.videoId).filter(Boolean);
 
 exports.uploadThumbnail = async (req, res) => {
@@ -317,6 +324,11 @@ exports.createCourse = async (req, res) => {
       videos,
     } = req.body;
 
+    const originalPrice = readOriginalPrice(req.body.originalPrice ?? null);
+    if (originalPrice === undefined) {
+      return res.status(400).json({ success: false, message: "Original price must be a number" });
+    }
+
     if (!id || !platform || !title || price === undefined) {
       return res.status(400).json({
         success: false,
@@ -374,6 +386,7 @@ exports.createCourse = async (req, res) => {
       platform,
       title,
       price: Number(price),
+      originalPrice,
       duration,
       lessons: parsedVideos.length > 0 ? parsedVideos.length : (Number(lessons) || 0),
       level: level || "Beginner",
@@ -412,7 +425,7 @@ exports.updateCourse = async (req, res) => {
       });
     }
 
-    const allowedFields = ["id", "platform", "title", "price", "duration", "lessons", "level", "thumbnail", "description", "videos", "status"];
+    const allowedFields = ["id", "platform", "title", "price", "originalPrice", "duration", "lessons", "level", "thumbnail", "description", "videos", "status"];
     const updateData = {};
     for (const field of allowedFields) {
       if (Object.prototype.hasOwnProperty.call(req.body, field)) updateData[field] = req.body[field];
@@ -450,6 +463,12 @@ exports.updateCourse = async (req, res) => {
     updateData.videoUrl = "";
 
     if (updateData.price !== undefined) updateData.price = Number(updateData.price);
+    if (updateData.originalPrice !== undefined) {
+      updateData.originalPrice = readOriginalPrice(updateData.originalPrice);
+      if (updateData.originalPrice === undefined) {
+        return res.status(400).json({ success: false, message: "Original price must be a number" });
+      }
+    }
     if (updateData.videos && Array.isArray(updateData.videos)) {
       updateData.lessons = updateData.videos.length;
     } else if (updateData.lessons !== undefined) {
