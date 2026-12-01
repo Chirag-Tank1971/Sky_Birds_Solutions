@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { UserProvider, useUser } from "./context/UserContext";
 import Layout from "./components/Layout";
+import FloatingContactButtons from "./components/FloatingContactButtons";
 import TopLoader from "./components/TopLoader";
 import PageReveal from "./components/PageReveal";
 import Home from "./pages/Home";
@@ -88,6 +89,7 @@ export default function App() {
             <Route path="settings" element={<LazyPage component={Settings} />} />
           </Route>
         </Routes>
+        <FloatingContactButtons />
       </BrowserRouter>
     </UserProvider>
   );

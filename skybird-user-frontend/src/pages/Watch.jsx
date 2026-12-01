@@ -330,7 +330,8 @@ export default function Watch() {
                 </p>
               </div>
 
-              <div className="min-h-0 flex-1 divide-y divide-gray-100 overflow-y-auto">
+              {/* Lenis takes over the wheel unless told not to. overscroll-auto lets the page move on at the ends of the list. */}
+              <div data-lenis-prevent className="min-h-0 flex-1 divide-y divide-gray-100 overscroll-auto! lg:overflow-y-auto">
                 {groups.map((group) => {
                   const open = isGroupOpen(group)
                   const groupPlayable = group.lessons.filter((v) => !v.upcoming)
